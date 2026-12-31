@@ -76,6 +76,67 @@ monitoring loop.
 | Windows | Monitoring host environment |
 | Visual Studio Code | Software development |
 
+## Quick Start
+
+### Prerequisites
+
+- Python 3.12 or later
+- Net-SNMP command-line utilities
+- Windows monitoring host
+- GNS3 virtual network environment
+- VyOS router with SNMP and HTTPS API enabled
+- Management connectivity between the monitoring host and VyOS
+
+### Installation
+
+Clone the repository:
+
+git clone https://github.com/DavidOsure/automated-network-monitoring-diagnostics-remediation-system.git
+
+cd automated-network-monitoring-diagnostics-remediation-system
+Install the Python dependencies:
+
+python -m pip install -r requirements.txt
+### Configuration
+
+Open src/anmdrs.py and configure the following
+parameters to match your authorized laboratory environment:
+
+- Device management IP address
+- Interface name and SNMP interface index
+- Expected interface speed and IP configuration
+- SNMP community string
+- VyOS HTTPS API key
+
+Ensure that Net-SNMP utilities are available in the
+system PATH.
+
+### Execution
+
+Run the integrated monitoring system from the
+repository root:
+
+python src/anmdrs.py
+The system continuously performs reachability monitoring,
+telemetry collection, health evaluation, diagnostics
+and configuration auditing.
+
+Monitoring results are recorded in events.log
+and metrics.log.
+
+### Safety Notice
+
+Automated remediation is disabled by default.
+
+The current implementation is intended for controlled
+laboratory environments. SNMPv2c and disabled TLS
+certificate verification are documented prototype
+security limitations.
+
+Do not enable automated remediation on production
+infrastructure without additional validation,
+authorization and security safeguards.
+
 ## Controlled Testing and Validation
 
 The Version 1.0 prototype was validated through controlled
