@@ -49,8 +49,8 @@ device = {
     "remediation_blocked": False,
     "telemetry_valid": False
 }
-community = "YOUR_VYOS_API_KEY"
-api_key = "YOUR_SNMP_COMMUNITY"
+community = "YOUR_SNMP_COMMUNITY"
+api_key = "YOUR_VYOS_API_KEY"
 
 def check_reachability(ip):
     result = subprocess.run(
